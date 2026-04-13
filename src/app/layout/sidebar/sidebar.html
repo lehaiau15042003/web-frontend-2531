@@ -1,0 +1,76 @@
+<nav id="sidebarMenu" class="bg-dark text-white p-3">
+  <div class="user-block d-flex align-items-center mb-3">
+    <div class="avatar-wrapper me-3">
+      @if (user$ | async; as user) {
+        @if (user) {
+          <img
+            [src]="user.photoURL"
+            class="rounded-circle"
+            width="44"
+            height="44"
+            alt="Avatar"
+          >
+        } @else {
+          <div class="avatar-placeholder rounded-circle">
+            <i class="fas fa-user"></i>
+          </div>
+        }
+      } @else {
+        <div class="avatar-placeholder rounded-circle">
+          <i class="fas fa-user"></i>
+        </div>
+      }
+    </div>
+    <div class="user-info">
+      @if (user$ | async; as user) {
+        @if (user) {
+          <div class="fw-semibold user-name">
+            {{ user?.displayName || user?.email?.split('@')?.[0] || '' }}
+          </div>
+          <small class="user-email text-muted">
+            {{ user?.email || '' }}
+          </small>
+        } @else {
+          <div class="fw-semibold user-name">Guest</div>
+        }
+      } @else {
+        <div class="fw-semibold user-name">Guest</div>
+      }
+    </div>
+  </div>
+
+
+  <ul class="nav nav-pills flex-column mt-2">
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" routerLink="/home" routerLinkActive="active">
+        <i class="fas fa-home me-2"></i>
+        <span class="nav-label">Home</span>
+      </a>
+    </li>
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" routerLink="/employee" routerLinkActive="active">
+        <i class="fas fa-users me-2"></i>
+        <span class="nav-label">Employees</span>
+      </a>
+    </li>
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" routerLink="/department" routerLinkActive="active">
+        <i class="fas fa-building me-2"></i>
+        <span class="nav-label">Departments</span>
+      </a>
+    </li>
+    <li class="nav-item mb-1">
+      <a class="nav-link text-white" routerLink="/position" routerLinkActive="active">
+        <i class="fas fa-briefcase me-2"></i>
+        <span class="nav-label">Positions</span>
+      </a>
+    </li>
+  </ul>
+
+  <hr class="text-secondary">
+
+  <button class="btn btn-outline-light w-100 mt-auto" (click)="logout()">
+    <i class="fas fa-sign-out-alt me-2"></i> Logout
+  </button>
+</nav>
+

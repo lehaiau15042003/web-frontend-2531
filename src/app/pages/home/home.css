@@ -1,0 +1,257 @@
+/* Home Page Styles */
+.home-page {
+  padding-bottom: 2rem;
+}
+
+/* Card base styles */
+.home-page .card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.home-page .card:hover {
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-2px);
+}
+
+/* Hero Card */
+.hero-card {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border: none !important;
+  color: white;
+}
+
+.hero-card h1 {
+  color: white;
+}
+
+.hero-card .text-muted {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.hero-card .badge {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  backdrop-filter: blur(10px);
+}
+
+.hero-card .btn-primary {
+  background: white;
+  color: #6366f1;
+  border: none;
+  font-weight: 600;
+}
+
+.hero-card .btn-primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero-card .btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.hero-card .btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.hero-card .badge {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.hero-card h1 {
+  font-size: 2rem;
+  color: #212529;
+}
+
+@media (max-width: 991.98px) {
+  .hero-card h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Stat Cards */
+.stat-card {
+  border: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.3;
+}
+
+.stat-card .icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .icon-circle.text-primary {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+}
+
+.stat-card .icon-circle.text-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.stat-card .icon-circle.text-info {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  color: white;
+}
+
+.stat-card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #212529;
+  line-height: 1.2;
+}
+
+.stat-card p {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.stat-card .btn-sm {
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.75rem;
+}
+
+/* Action Cards */
+.action-card {
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.action-card:hover {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+  transform: translateY(-4px);
+}
+
+.action-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-icon.text-primary {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.action-icon.text-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.action-icon.text-warning {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.action-card h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #212529;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.action-card small {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+/* Link styles */
+.home-page a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-page a:hover {
+  text-decoration: none;
+}
+
+/* Button improvements */
+.home-page .btn {
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.home-page .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .stat-card .icon-circle {
+    width: 50px;
+    height: 50px;
+    font-size: 1.25rem;
+  }
+
+  .stat-card h2 {
+    font-size: 2rem;
+  }
+
+  .action-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 1.25rem;
+  }
+}
+
+/* Card header styles */
+.home-page .card-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding-bottom: 1rem;
+}
+
+.home-page .card-header h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.home-page .card-header p {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin-bottom: 0;
+}

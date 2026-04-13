@@ -1,0 +1,44 @@
+<nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark shadow-sm">
+  <a class="navbar-brand ps-3" href="#">Employee App</a>
+
+  <button class="btn btn-link btn-sm text-white me-3" (click)="toggleSidebar()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <ul class="navbar-nav ms-auto">
+    @if (user$ | async; as user) {
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle text-white d-flex align-items-center"
+          id="navbarDropdown"
+          href="#"
+          role="button"
+          data-bs-toggle="dropdown"
+        >
+          @if (user.photoURL) {
+            <img
+              [src]="user.photoURL"
+              [alt]="user.displayName || 'User avatar'"
+              class="rounded-circle"
+              style="width:32px; height:32px; object-fit: cover;"
+              (error)="onImageError($event)"
+            />
+          } @else {
+            <i class="fas fa-user-circle fa-2x text-white"></i>
+          }
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+          <li>
+            <h6 class="dropdown-header">{{ user.displayName || user.email }}</h6>
+          </li>
+          <li><a class="dropdown-item" href="#">Settings</a></li>
+          <li><a class="dropdown-item" href="#">Activity Log</a></li>
+          <li><hr class="dropdown-divider" /></li>
+          <li><a class="dropdown-item" (click)="logout()">Logout</a></li>
+        </ul>
+      </li>
+    }
+  </ul>
+
+</nav>

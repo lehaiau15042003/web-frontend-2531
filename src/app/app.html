@@ -1,0 +1,18 @@
+@if (showLayout) {
+  <div class="sb-nav-fixed">
+    <app-header></app-header>
+    <div id="layoutSidenav">
+      <div id="layoutSidenav_nav">
+        <app-sidebar></app-sidebar>
+      </div>
+      <div id="layoutSidenav_content">
+        <main>
+          <router-outlet></router-outlet>
+        </main>
+        <app-footer></app-footer>
+      </div>
+    </div>
+  </div>
+} @else {
+  <router-outlet></router-outlet>
+}
